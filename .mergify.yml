@@ -1,0 +1,17 @@
+merge_queue:
+  max_parallel_checks: 1
+
+queue_rules:
+  - name: default
+    merge_method: merge
+    update_method: rebase
+    queue_conditions:
+      - check-success = check-linux
+      - check-success = check-pixi
+      - check-success = check-gh-pages
+      - check-success = pre-commit.ci - pr
+    merge_conditions:
+      - check-success = check-linux
+      - check-success = check-pixi
+      - check-success = check-gh-pages
+      - check-success = pre-commit.ci - pr

@@ -43,7 +43,7 @@ jobs:
 
   check:
     if: always()
-    name: check-linux
+    name: check-gh-pages
 
     needs:
       - build_doc

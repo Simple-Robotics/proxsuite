@@ -104,7 +104,7 @@ jobs:
   # The pixi job may be skipped when the filter-paths job finds no relevant file (paths that do not need CI).
   check:
     if: always()
-    name: check-linux
+    name: check-pixi
 
     needs:
       - filter-paths
