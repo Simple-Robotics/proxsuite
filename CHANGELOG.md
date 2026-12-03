@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- Give each CI aggregator job a unique check name (`check-pixi`, `check-gh-pages`) and add a Mergify merge queue configuration ([#509](https://github.com/Simple-Robotics/proxsuite/pull/509))
+
 ## [0.8.4] - 2026-11-25
 
 # Fixed
