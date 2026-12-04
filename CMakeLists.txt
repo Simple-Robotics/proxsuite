@@ -88,7 +88,7 @@ if(BUILD_TESTING)
   endif()
 
   if(NOT Catch2_USE_FETCHCONTENT)
-    jrl_find_package(Catch2 3.0 CONFIG QUIET)
+    jrl_find_package(Catch2 CONFIG QUIET)
     if(Catch2_FOUND)
       include(Catch)
     else()
