@@ -250,3 +250,4 @@ In addition to the core dev team, the following people have also been involved i
 * Aaron Miller: for various contributions
 * [Franek Stark](https://github.com/FranekStark) (DFKI): for bugfixes
 * [Pierre Fabre](https://pierfabre.github.io/) (Inria): for improvements to the dense QP API with box constraints
+* [Li Tang](https://github.com/TANG617): for fixes to the dense solver
