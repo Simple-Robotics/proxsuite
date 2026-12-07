@@ -1,10 +1,13 @@
 merge_queue:
   max_parallel_checks: 1
+  mode: serial
 
 queue_rules:
   - name: dependabot
     merge_method: merge
     update_method: rebase
+    batch_size: 1
+    max_checks_retries: 0
     update_bot_account: jorisv
     queue_conditions:
       - author = dependabot[bot]
@@ -15,6 +18,7 @@ queue_rules:
       - check-success = check-macos-linux-nix
       - check-success = pre-commit.ci - pr
     merge_conditions:
+      - author = dependabot[bot]
       - check-success = check-linux
       - check-success = check-pixi
       - check-success = check-gh-pages
@@ -25,6 +29,8 @@ queue_rules:
   - name: default
     merge_method: merge
     update_method: rebase
+    batch_size: 1
+    max_checks_retries: 0
     queue_conditions:
       - check-success = check-linux
       - check-success = check-pixi
