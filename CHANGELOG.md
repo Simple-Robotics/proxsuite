@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- Don't provide version constraint in CMake `find_package` ([#510](https://github.com/Simple-Robotics/proxsuite/pull/510))
+
 ## [0.8.4] - 2026-11-25
 
 # Fixed
