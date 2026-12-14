@@ -334,7 +334,7 @@ solve_linear_system(proxsuite::proxqp::dense::Vec<T>& dw,
       qpwork.ldl.solve_in_place(dw.head(inner_pb_dim), stack);
       break;
     case DenseBackend::PrimalLDLT:
-      // find dx
+      // Eliminate dy and dz: add A^T rhs_y / mu_eq and C_J^T rhs_z / mu_in.
       dw.head(qpmodel.dim).noalias() += qpresults.info.mu_eq_inv *
                                         qpwork.A_scaled.transpose() *
                                         dw.segment(qpmodel.dim, qpmodel.n_eq);
@@ -343,45 +343,38 @@ solve_linear_system(proxsuite::proxqp::dense::Vec<T>& dw,
         if (j < qpwork.n_c) {
           if (i >= qpmodel.n_in) {
             // box constraints
-            dw(i - qpmodel.n_in) += dw(j + qpmodel.dim + qpmodel.n_eq) *
+            dw(i - qpmodel.n_in) += qpresults.info.mu_in_inv *
+                                    dw(j + qpmodel.dim + qpmodel.n_eq) *
                                     qpwork.i_scaled(i - qpmodel.n_in);
           } else {
             // ineq constraints
-            dw.head(qpmodel.dim) +=
-              dw(j + qpmodel.dim + qpmodel.n_eq) * qpwork.C_scaled.row(i);
+            dw.head(qpmodel.dim) += qpresults.info.mu_in_inv *
+                                    dw(j + qpmodel.dim + qpmodel.n_eq) *
+                                    qpwork.C_scaled.row(i).transpose();
           }
         }
       }
       qpwork.ldl.solve_in_place(dw.head(qpmodel.dim), stack);
-      // find dy
-      dw.segment(qpmodel.dim, qpmodel.n_eq) -=
-        qpresults.info.mu_eq_inv * dw.segment(qpmodel.dim, qpmodel.n_eq);
+      // Recover dy = (A dx - rhs_y) / mu_eq.
+      dw.segment(qpmodel.dim, qpmodel.n_eq) *= -qpresults.info.mu_eq_inv;
       dw.segment(qpmodel.dim, qpmodel.n_eq).noalias() +=
-        qpresults.info.mu_eq_inv *
-        (qpwork.A_scaled *
-         dw.head(
-           qpmodel.dim)); //- qpwork.rhs.segment(qpmodel.dim,qpmodel.n_eq));
-      // find dz_J
+        qpresults.info.mu_eq_inv * (qpwork.A_scaled * dw.head(qpmodel.dim));
+      // Recover dz_J = (C_J dx - rhs_z) / mu_in, including box scaling.
       for (isize i = 0; i < n_constraints; i++) {
         isize j = qpwork.current_bijection_map(i);
         if (j < qpwork.n_c) {
           if (i >= qpmodel.n_in) {
             // box constraints
-            dw(j + qpmodel.dim + qpmodel.n_eq) -=
-              qpresults.info.mu_in_inv * (dw(j + qpmodel.dim + qpmodel.n_eq));
+            dw(j + qpmodel.dim + qpmodel.n_eq) *= -qpresults.info.mu_in_inv;
             dw(j + qpmodel.dim + qpmodel.n_eq) +=
-              qpresults.info.mu_in_inv *
-              (dw(
-                i -
-                qpmodel.n_in)); //- qpwork.rhs(j + qpmodel.dim + qpmodel.n_eq));
+              qpresults.info.mu_in_inv * qpwork.i_scaled(i - qpmodel.n_in) *
+              dw(i - qpmodel.n_in);
           } else {
             // ineq constraints
-            dw(j + qpmodel.dim + qpmodel.n_eq) -=
-              qpresults.info.mu_in_inv * (dw(j + qpmodel.dim + qpmodel.n_eq));
+            dw(j + qpmodel.dim + qpmodel.n_eq) *= -qpresults.info.mu_in_inv;
             dw(j + qpmodel.dim + qpmodel.n_eq) +=
               qpresults.info.mu_in_inv *
-              (qpwork.C_scaled.row(i).dot(dw.head(
-                qpmodel.dim))); //- qpwork.rhs(j + qpmodel.dim + qpmodel.n_eq));
+              qpwork.C_scaled.row(i).dot(dw.head(qpmodel.dim));
           }
         }
       }
