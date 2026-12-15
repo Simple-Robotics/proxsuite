@@ -13,10 +13,10 @@ ccache = "*"
 cmake = ">=3.22"
 cxx-compiler = "*"
 ninja = "*"
-jrl-cmakemodules = ">=2.1.0"
+jrl-cmakemodules = { git = "https://github.com/jrl-umi3218/jrl-cmakemodules", branch = "master" }
 eigen = ">=3.4.0"
-simde = ">=0.8.2"
-cereal = ">=1.3.0"
+simde = ">=0.7.2"
+cereal = ">=1.3.1"
 
 [package]
 name = { workspace = true }
@@ -45,16 +45,16 @@ jrl-cmakemodules = ">=2.1.0"
 
 [package.host-dependencies]
 eigen = ">=3.4.0"
-simde = ">=0.8.2"
+simde = ">=0.7.2"
 python = ">=3.10"
 numpy = ">=1.24.0"
-nanobind = ">=2.5.0"
-cereal = ">=1.3.0"
+nanobind = ">=1.9.2"
+cereal = ">=1.3.1"
 
 [package.run-dependencies]
 eigen = ">=3.4.0"
-simde = ">=0.8.2"
-cereal = ">=1.3.0"
+simde = ">=0.7.2"
+cereal = ">=1.3.1"
 
 [target.unix.activation]
 scripts = ["development/scripts/pixi/activation.sh"]
@@ -184,7 +184,7 @@ test-packaging = { depends-on = [
 [feature.python.dependencies]
 python = ">=3.10"
 numpy = ">=1.24.0"
-nanobind = ">=2.5.0"
+nanobind = ">=1.9.2"
 
 [feature.python.activation.env]
 PROXSUITE_BUILD_PYTHON_INTERFACE = "ON"
@@ -197,9 +197,9 @@ python = "3.10.*"
 
 # --- Test Feature ---
 [feature.test.dependencies]
-catch2 = ">=3.4.0"
+catch2 = ">=3.0.0"
 scipy = ">=1.7.0"
-libmatio = ">=1.5.0"
+libmatio = ">=1.5.21"
 
 [feature.test.activation.env]
 PROXSUITE_BUILD_TESTING = "ON"
@@ -214,7 +214,7 @@ test-maros-meszaros = { cmd = "ctest --test-dir build -L maros_meszaros --output
 
 # --- Documentation Feature ---
 [feature.doc.dependencies]
-doxygen = ">=1.10.0"
+doxygen = ">=1.9.1"
 graphviz = ">=10.0.0"
 
 [feature.doc.tasks]
