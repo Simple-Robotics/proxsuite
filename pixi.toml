@@ -13,7 +13,7 @@ ccache = "*"
 cmake = ">=3.22"
 cxx-compiler = "*"
 ninja = "*"
-jrl-cmakemodules = ">=2.1.0"
+jrl-cmakemodules = { git = "https://github.com/jrl-umi3218/jrl-cmakemodules", branch = "master" }
 eigen = ">=3.4.0"
 simde = ">=0.7.2"
 cereal = ">=1.3.1"
