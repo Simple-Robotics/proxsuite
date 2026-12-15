@@ -4,7 +4,6 @@
 #include "proxsuite/linalg/veg/util/assert.hpp"
 #include "proxsuite/linalg/veg/internal/fix_index.hpp"
 #include "proxsuite/linalg/veg/internal/narrow.hpp"
-#include "proxsuite/linalg/veg/util/compare.hpp"
 #include "proxsuite/linalg/veg/internal/prologue.hpp"
 
 namespace proxsuite {
