@@ -76,7 +76,7 @@ endif()
 ############################################################
 
 # Eigen3
-jrl_find_package(Eigen3 CONFIG REQUIRED EXPECTED_TARGETS Eigen3::Eigen)
+jrl_find_package(Eigen3 CONFIG REQUIRED EXPECTED_TARGETS Eigen3::Eigen MINIMAL_VERSION 3.4.0)
 
 # Catch2
 # NOTE: We have to keep the FetchContent support because:
@@ -88,7 +88,7 @@ if(BUILD_TESTING)
   endif()
 
   if(NOT Catch2_USE_FETCHCONTENT)
-    jrl_find_package(Catch2 CONFIG QUIET)
+    jrl_find_package(Catch2 3 CONFIG QUIET MINIMAL_VERSION 3)
     if(Catch2_FOUND)
       include(Catch)
     else()
@@ -119,8 +119,8 @@ endif()
 # - Ubuntu 24.04 ships an incompatible 1.9.2 version of nanobind via apt-get.
 # - Ubuntu 22.04 does not ship nanobind at all via apt-get.
 if(BUILD_PYTHON_INTERFACE)
-  jrl_find_python(3.10 REQUIRED COMPONENTS Interpreter Development.Module)
-  jrl_find_nanobind(CONFIG QUIET)
+  jrl_find_python(REQUIRED COMPONENTS Interpreter Development.Module MINIMAL_VERSION 3.10)
+  jrl_find_nanobind(CONFIG QUIET MINIMAL_VERSION 1.9.2)
   if(NOT nanobind_FOUND)
     message(
       WARNING
@@ -140,7 +140,7 @@ endif()
 # cereal (Serialization)
 set(PACKAGE_CONFIG_EXTRA_CONTENT "")
 if(PROXSUITE_BUILD_WITH_SERIALIZATION)
-  jrl_find_package(cereal CONFIG REQUIRED EXPECTED_TARGETS cereal::cereal)
+  jrl_find_package(cereal CONFIG REQUIRED EXPECTED_TARGETS cereal::cereal MINIMAL_VERSION 1.3.1)
   include(cmake/cereal.cmake)
   file(READ cmake/cereal.cmake PACKAGE_CONFIG_EXTRA_CONTENT_CEREAL)
   set(
@@ -151,21 +151,22 @@ endif()
 
 # simde
 if(BUILD_WITH_VECTORIZATION_SUPPORT)
-  jrl_find_package(simde REQUIRED EXPECTED_TARGETS simde::simde)
+  jrl_find_package(simde REQUIRED EXPECTED_TARGETS simde::simde MINIMAL_VERSION 0.7.2)
 endif()
 
 # matio
 if(BUILD_TESTING AND PROXSUITE_BUILD_MAROS_MESZAROS_TESTS)
-  jrl_find_package(matio REQUIRED)
+  jrl_find_package(matio REQUIRED MINIMAL_VERSION 1.5.21)
 endif()
 
 # OpenMP
 if(BUILD_WITH_OPENMP_SUPPORT)
-  jrl_find_package(OpenMP REQUIRED EXPECTED_TARGETS OpenMP::OpenMP_CXX)
+  jrl_find_package(OpenMP REQUIRED EXPECTED_TARGETS OpenMP::OpenMP_CXX MINIMAL_VERSION 2)
 endif()
 
 # Doxygen + Graphviz (dot)
 if(BUILD_DOCUMENTATION)
+  # Doxygen_VERSION has been added in CMake 4.2, so we can't use MINIMAL_VERSION here
   jrl_find_package(Doxygen REQUIRED COMPONENTS dot)
 endif()
 
