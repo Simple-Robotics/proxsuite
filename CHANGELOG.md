@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 - Correct dense PrimalLDLT right-hand-side elimination and dual back-substitution, including scaled box constraints ([#514](https://github.com/Simple-Robotics/proxsuite/pull/514))
+- Fix build of `proxsuite/linalg/veg/internal/dyn_index.hpp` that was including a non existing header ([#517](https://github.com/Simple-Robotics/proxsuite/pull/517))
 
 ## [0.8.4] - 2026-11-25
 
